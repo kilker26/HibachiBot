@@ -1,0 +1,79 @@
+{
+  "api": {
+    "rest_base": "https://api.hibachi.xyz",
+    "data_base": "https://data-api.hibachi.xyz"
+  },
+  "accounts": [
+    {
+      "name": "account_long",
+      "account_id": "",
+      "api_key": "",
+      "secret_key": "",
+      "signing_method": "ecdsa"
+    },
+    {
+      "name": "account_short",
+      "account_id": "",
+      "api_key": "",
+      "secret_key": "",
+      "signing_method": "ecdsa"
+    }
+  ],
+  "neutral_account_pairs": [
+    [
+      "account_long",
+      "account_short"
+    ]
+  ],
+  "trading": {
+    "symbol": "XRP/USDT-P",
+    "order_value_usd": {
+      "min": 1300,
+      "max": 1500
+    },
+    "order_duration_min": {
+      "min": 2,
+      "max": 9
+    },
+    "delay_between_trading_cycles_min": {
+      "min": 1,
+      "max": 4
+    },
+    "delay_between_opening_orders_sec": {
+      "min": 1,
+      "max": 1
+    },
+    "ltv_checks_sec": 30,
+    "max_position_ltv": 80,
+    "retries": 3,
+    "taker_fee_buffer_bps": 5,
+    "price_slippage_bps": 2,
+    "hedge_size_deviation_bps": {
+      "min": 1,
+      "max": 7
+    },
+    "notes": {
+      "order_value_usd": "Average USD notional per account (min/max).",
+      "order_duration_min": "How long to keep positions open before closing (minutes).",
+      "delay_between_trading_cycles_min": "Pause between delta-neutral trading cycles (minutes).",
+      "delay_between_opening_orders_sec": "Optional pause before sending the hedge (seconds).",
+      "ltv_checks_sec": "How often to evaluate LTV risk (seconds).",
+      "max_position_ltv": "LTV threshold that forces all positions to close.",
+      "retries": "Maximum API retry attempts per action.",
+      "taker_fee_buffer_bps": "Extra bps added to cover taker fees.",
+      "price_slippage_bps": "Maker quote adjustment below mark price (bps).",
+      "hedge_size_deviation_bps": "Optional random hedge size deviation (bps).",
+      "maker_refresh_interval_sec": "How long to wait before refreshing the maker order (seconds).",
+      "maker_price_offset_ticks": "Number of price ticks to shift the maker quote inside the spread."
+    },
+    "maker_refresh_interval_sec": {
+      "min": 30,
+      "max": 30
+    },
+    "maker_price_offset_ticks": 1
+  },
+  "proxy": {
+    "http": "http://log:pass@ip:port",
+    "https": "http://log:pass@ip:port"
+  }
+}
